@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/noto-kufi-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+  font-family: "Noto Kufi Arabic";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/noto-kufi-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-kufi), "Noto Kufi Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-instrument), Georgia, serif;
+}
+
+:root {
+  --background: #e9ece6;
+  --foreground: #172621;
+  --card: #f1f3ee;
+  --card-foreground: #172621;
+  --muted: #dce2da;
+  --muted-foreground: #5f7168;
+  --border: #c3cdc5;
+  --ring: #2d5384;
+  --accent: #234575;
+  --accent-foreground: #f1f3ee;
+  --ink: #14211f;
+  --font-kufi: "Noto Kufi Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-instrument: "Instrument Serif", Georgia, serif;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--accent-foreground); }
+  :focus-visible { outline-color: var(--ring); }
+}
+
+@utility font-editorial {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+}
+
+/* A room with depth: garments hang in space, not in a row of cards. */
+.scene-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 25%;
+  transform-style: preserve-3d;
+}
+
+.garment-hanger {
+  transform-origin: 50% 1%;
+  animation: hang-sway var(--duration, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  filter: drop-shadow(0 18px 14px rgba(11, 24, 20, 0.34));
+  will-change: transform;
+}
+
+.garment-hanger:hover {
+  animation-play-state: paused;
+  scale: 1.035;
+}
+
+.hanger-thread::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(to bottom, transparent, rgba(20, 33, 31, 0.55));
+  transform: translateX(-50%);
+}
+
+.hanger-thread::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 34px);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(20, 33, 31, 0.6);
+  transform: translateX(-50%);
+}
+
+@keyframes hang-sway {
+  0%, 100% {
+    transform: translate3d(0, 0, var(--z, 0px)) rotateZ(var(--rz, -1.2deg)) rotateY(var(--ry, -10deg));
+  }
+  50% {
+    transform: translate3d(0, 3px, var(--z, 0px)) rotateZ(var(--rz2, 1.1deg)) rotateY(var(--ry2, -3deg));
+  }
+}
+
+.fabric-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 13px),
+    linear-gradient(155deg, #1f3b36 0%, #2d5579 58%, #14211f 100%);
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.34), 0 34px 60px -34px rgba(20, 33, 31, 0.5);
+  transform: perspective(900px) rotateY(-7deg) rotateX(2deg);
+}
+
+.fabric-panel::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.18) 48%, transparent 66%);
+  mix-blend-mode: soft-light;
+  animation: fabric-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes fabric-breathe {
+  from { transform: translateX(-4%) skewX(-2deg); opacity: 0.45; }
+  to { transform: translateX(4%) skewX(2deg); opacity: 0.9; }
+}
+
+.hang-tag {
+  position: relative;
+  transform: perspective(700px) rotateY(-15deg) rotateZ(-3deg);
+  box-shadow: 0 18px 28px -18px rgba(20, 33, 31, 0.55);
+  transition: transform 0.45s cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.hang-tag::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 34px;
+  background: rgba(20, 33, 31, 0.4);
+}
+
+.hang-tag:hover {
+  transform: perspective(700px) rotateY(-2deg) rotateZ(1deg) translateY(-3px);
+}
+
+.garment-thumb img {
+  transition: transform 0.6s cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.garment-thumb:hover img {
+  transform: perspective(500px) rotateY(-14deg) rotateZ(-2deg) scale(1.05);
+}
+
+.form-3d {
+  transform: perspective(800px) rotateY(-3deg) rotateX(1deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 0.85, 0.3, 1);
+}
+
+.form-3d:hover,
+.form-3d:focus-within {
+  transform: perspective(800px) rotateY(0deg) rotateX(0deg);
+}
+
+.rail-rule {
+  position: relative;
+  background: linear-gradient(to bottom, #f8faf6 0%, #b9c4bd 35%, #6d7c74 65%, #35423c 100%);
+  box-shadow: 0 2px 5px rgba(20, 33, 31, 0.25);
+}
+
+@keyframes curtain {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+
+.curtain-in {
+  animation: curtain 0.85s cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+@keyframes section-in {
+  from { opacity: 0.45; transform: translateY(22px) rotateX(3deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: section-in linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .curtain-in,
+  .garment-hanger,
+  .fabric-panel::after,
+  .reveal { animation: none !important; }
+  .garment-hanger,
+  .hang-tag,
+  .form-3d,
+  .garment-thumb img { transition: none !important; }
+}
